@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post Notice</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Triumphant College Logo" style="height: 60px;">
+    <h1>Post a New Notice</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="post.html">Post Notice</a>
+      <a href="notices.html">All Notices</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="noticeForm">
+      <label>Title:<br><input type="text" id="title" required></label><br><br>
+      <label>Message:<br><textarea id="message" required></textarea></label><br><br>
+      <button type="submit">Post Notice</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("noticeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const title = document.getElementById("title").value;
+      const message = document.getElementById("message").value;
+      const date = new Date().toLocaleString();
+
+      const notice = { title, message, date };
+      const notices = JSON.parse(localStorage.getItem("notices")) || [];
+      notices.push(notice);
+      localStorage.setItem("notices", JSON.stringify(notices));
+
+      alert("Notice posted!");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
